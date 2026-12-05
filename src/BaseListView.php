@@ -503,7 +503,10 @@ abstract class BaseListView extends Widget
     {
         $new = clone $this;
         $new->containerAttributes['class'] = [];
-        Html::addCssClass($new->containerAttributes, $class);
+        $attributes = $new->containerAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->containerAttributes = $attributes;
         return $new;
     }
 
@@ -519,7 +522,10 @@ abstract class BaseListView extends Widget
     public function addContainerClass(BackedEnum|string|null ...$class): static
     {
         $new = clone $this;
-        Html::addCssClass($new->containerAttributes, $class);
+        $attributes = $new->containerAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->containerAttributes = $attributes;
         return $new;
     }
 
@@ -606,14 +612,20 @@ abstract class BaseListView extends Widget
     {
         $new = clone $this;
         $new->headerAttributes['class'] = [];
-        Html::addCssClass($new->headerAttributes, $class);
+        $attributes = $new->headerAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->headerAttributes = $attributes;
         return $new;
     }
 
     public function addHeaderClass(BackedEnum|string|null ...$class): static
     {
         $new = clone $this;
-        Html::addCssClass($new->headerAttributes, $class);
+        $attributes = $new->headerAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->headerAttributes = $attributes;
         return $new;
     }
 

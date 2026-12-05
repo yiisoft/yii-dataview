@@ -674,7 +674,10 @@ final class GridView extends BaseListView
     public function addTableClass(?string ...$class): self
     {
         $new = clone $this;
-        Html::addCssClass($new->tableAttributes, $class);
+        $attributes = $new->tableAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->tableAttributes = $attributes;
         return $new;
     }
 
@@ -716,7 +719,10 @@ final class GridView extends BaseListView
     public function addTbodyClass(?string ...$class): self
     {
         $new = clone $this;
-        Html::addCssClass($new->tbodyAttributes, $class);
+        $attributes = $new->tbodyAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->tbodyAttributes = $attributes;
         return $new;
     }
 
@@ -1315,6 +1321,7 @@ final class GridView extends BaseListView
             Html::addCssClass($attributes, $class);
         }
 
+        /** @var array<string, mixed> $attributes */
         return array_merge($attributes, $emptyCellAttributes);
     }
 
