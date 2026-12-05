@@ -37,24 +37,30 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
      * @psalm-var non-empty-string|null
      */
     private ?string $containerTag = 'nav';
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
 
     /**
      * @psalm-var non-empty-string|null
      */
     private ?string $listTag = null;
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     /**
      * @psalm-var non-empty-string|null
      */
     private ?string $itemTag = null;
+    /** @var array<string, mixed> */
     private array $itemAttributes = [];
     private ?string $currentItemClass = null;
     private ?string $disabledItemClass = null;
 
+    /** @var array<string, mixed> */
     private array $linkAttributes = [];
+    /** @var array<string, mixed> */
     private array $currentLinkAttributes = [];
+    /** @var array<string, mixed> */
     private array $disabledLinkAttributes = [];
 
     private string|Stringable|null $labelPrevious = '⟨';
@@ -142,6 +148,9 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function containerAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -160,6 +169,9 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function listAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -178,6 +190,9 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function itemAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -199,6 +214,9 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function linkAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -206,6 +224,9 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addLinkAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -253,7 +274,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets HTML attributes for the current page link, layered on top of {@see linkAttributes()}.
      *
-     * @param array $attributes HTML attributes for the current page link.
+     * @param array<string, mixed> $attributes HTML attributes for the current page link.
      */
     public function currentLinkAttributes(array $attributes): self
     {
@@ -273,7 +294,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets HTML attributes for a disabled control, layered on top of {@see linkAttributes()}.
      *
-     * @param array $attributes HTML attributes for the `span` element of a disabled control.
+     * @param array<string, mixed> $attributes HTML attributes for the `span` element of a disabled control.
      */
     public function disabledLinkAttributes(array $attributes): self
     {
@@ -580,6 +601,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
             }
             $linkAttributes = array_merge($defaults, $linkAttributes);
         }
+        /** @var array<string, mixed> $linkAttributes */
         $element = $isDisabled
             ? Html::span($label, $linkAttributes)
             : Html::a($label, $url, $linkAttributes);

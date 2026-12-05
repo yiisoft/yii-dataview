@@ -113,6 +113,7 @@ abstract class BaseListView extends Widget
 
     /** @psalm-var non-empty-string|null */
     private ?string $containerTag = 'div';
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
     private string $prepend = '';
     private string $append = '';
@@ -122,6 +123,7 @@ abstract class BaseListView extends Widget
     /** @psalm-var non-empty-string|null */
     private ?string $headerTag = 'div';
     private string $header = '';
+    /** @var array<string, mixed> */
     private array $headerAttributes = [];
     private bool $encodeHeader = true;
 
@@ -131,6 +133,7 @@ abstract class BaseListView extends Widget
      * @psalm-var non-empty-string|null
      */
     private ?string $summaryTag = 'div';
+    /** @var array<string, mixed> */
     private array $summaryAttributes = [];
     private ?string $summaryTemplate = 'Page <b>{currentPage}</b> of <b>{totalPages}</b>';
 
@@ -143,6 +146,7 @@ abstract class BaseListView extends Widget
      * @psalm-var non-empty-string|null
      */
     private ?string $pageSizeTag = 'div';
+    /** @var array<string, mixed> */
     private array $pageSizeAttributes = [];
     private ?string $pageSizeTemplate = 'Results per page {widget}';
 
@@ -465,7 +469,7 @@ abstract class BaseListView extends Widget
     /**
      * Returns a new instance with the HTML attributes for container.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     final public function containerAttributes(array $attributes): static
     {
@@ -589,7 +593,7 @@ abstract class BaseListView extends Widget
     /**
      * Return new instance with the HTML attributes for the header.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     final public function headerAttributes(array $attributes): static
     {
@@ -648,7 +652,7 @@ abstract class BaseListView extends Widget
     /**
      * Returns a new instance with the HTML attributes for summary wrapper tag.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     final public function summaryAttributes(array $attributes): static
     {
@@ -731,7 +735,7 @@ abstract class BaseListView extends Widget
     /**
      * Returns a new instance with the HTML attributes for page size wrapper tag.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     final public function pageSizeAttributes(array $attributes): static
     {

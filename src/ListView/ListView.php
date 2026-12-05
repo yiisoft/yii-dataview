@@ -43,6 +43,7 @@ final class ListView extends BaseListView
 {
     /** @psalm-var non-empty-string|null */
     private ?string $listTag = 'ul';
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     /** @psalm-var non-empty-string|null */
@@ -60,6 +61,7 @@ final class ListView extends BaseListView
 
     /** @psalm-var non-empty-string|null */
     private ?string $noResultsTag = 'p';
+    /** @var array<string, mixed> */
     private array $noResultsAttributes = [];
 
     private string $separator = "\n";
@@ -95,7 +97,7 @@ final class ListView extends BaseListView
     /**
      * Set the HTML attributes for the list.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the specified list attributes.
      */
@@ -253,6 +255,9 @@ final class ListView extends BaseListView
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function noResultsAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -327,6 +332,7 @@ final class ListView extends BaseListView
             return $content;
         }
 
+        /** @var array<string, mixed> $attributes */
         $attributes = $this->prepareItemAttributes($context);
 
         return Html::tag($this->itemTag)

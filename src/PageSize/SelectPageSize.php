@@ -20,13 +20,14 @@ final class SelectPageSize extends Widget implements PageSizeWidgetInterface, Us
     use PageSizeContextTrait;
     use UseInlineJsTrait;
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     /**
      * Add a set of attributes to existing select tag attributes.
      * Same named attributes are replaced.
      *
-     * @param array $attributes Name-value set of attributes.
+     * @param array<string, mixed> $attributes Name-value set of attributes.
      *
      * @return self New instance with added attributes.
      */
@@ -40,7 +41,7 @@ final class SelectPageSize extends Widget implements PageSizeWidgetInterface, Us
     /**
      * Replace select tag attributes with a new set.
      *
-     * @param array $attributes Name-value set of attributes.
+     * @param array<string, mixed> $attributes Name-value set of attributes.
      *
      * @return self New instance with replaced attributes.
      */

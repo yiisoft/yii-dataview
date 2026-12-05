@@ -19,10 +19,10 @@ final class CheckboxColumn implements ColumnInterface
     /**
      * @param string|null $header The header cell content.
      * @param string|null $footer The footer cell content.
-     * @param array $columnAttributes HTML attributes for the column cells.
-     * @param array $headerAttributes HTML attributes for the header cell.
-     * @param array $bodyAttributes HTML attributes for the body cells.
-     * @param array $inputAttributes HTML attributes for the checkbox input elements.
+     * @param array<string, mixed> $columnAttributes HTML attributes for the column cells.
+     * @param array<string, mixed> $headerAttributes HTML attributes for the header cell.
+     * @param array<string, mixed> $bodyAttributes HTML attributes for the body cells.
+     * @param array<string, mixed> $inputAttributes HTML attributes for the checkbox input elements.
      * @param string|null $name The name attribute of the checkboxes. If specified, it will be assigned
      * to the "name" attribute of the checkbox input.
      * @param bool $multiple Whether to allow multiple selection. If true, checkbox names will be

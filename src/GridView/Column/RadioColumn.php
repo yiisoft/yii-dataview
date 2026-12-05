@@ -19,10 +19,10 @@ final class RadioColumn implements ColumnInterface
      *
      * @param string|null $header The header cell content. If `null`, no header will be rendered.
      * @param string|null $footer The footer cell content. If `null`, no footer will be rendered.
-     * @param array $columnAttributes HTML attributes for all column cells.
-     * @param array $headerAttributes HTML attributes for the header cell.
-     * @param array $bodyAttributes HTML attributes for the body cells.
-     * @param array $inputAttributes HTML attributes for the radio input elements.
+     * @param array<string, mixed> $columnAttributes HTML attributes for all column cells.
+     * @param array<string, mixed> $headerAttributes HTML attributes for the header cell.
+     * @param array<string, mixed> $bodyAttributes HTML attributes for the body cells.
+     * @param array<string, mixed> $inputAttributes HTML attributes for the radio input elements.
      * The `name` attribute will be set from the `$name` parameter if provided.
      * @param string|null $name The name attribute for all radio inputs in this column.
      * All radio buttons will share this name, ensuring single selection.

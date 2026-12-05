@@ -39,10 +39,10 @@ final class DropdownFilter extends FilterWidget implements UseInlineJsInterface
      * @param bool $encode Whether to HTML-encode option content.
      * Set to `false` if your option labels contain HTML that should be rendered.
      *
-     * @param array[] $optionsAttributes Array of option attribute sets indexed by option values.
+     * @param array<array-key, array<string, mixed>> $optionsAttributes Array of option attribute sets indexed by option values.
      * Example: `['active' => ['class' => 'highlight']]`
      *
-     * @param array[] $groupsAttributes Array of group attribute sets indexed by group labels.
+     * @param array<array-key, array<string, mixed>> $groupsAttributes Array of group attribute sets indexed by group labels.
      * Example: `['status' => ['class' => 'main-group']]`
      *
      * @return self New instance with configured options.
@@ -66,7 +66,7 @@ final class DropdownFilter extends FilterWidget implements UseInlineJsInterface
      * Add a set of attributes to existing tag attributes.
      * Same named attributes are replaced.
      *
-     * @param array $attributes Name-value set of attributes.
+     * @param array<string, mixed> $attributes Name-value set of attributes.
      * Example: `['class' => 'form-select', 'data-role' => 'filter']`
      *
      * @return self New instance with added attributes.
@@ -83,7 +83,7 @@ final class DropdownFilter extends FilterWidget implements UseInlineJsInterface
     /**
      * Replace attributes with a new set.
      *
-     * @param array $attributes Name-value set of attributes.
+     * @param array<string, mixed> $attributes Name-value set of attributes.
      * Example: `['class' => 'custom-select', 'required' => true]`
      *
      * @return self New instance with replaced attributes.

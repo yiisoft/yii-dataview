@@ -18,7 +18,7 @@ final class TextInputFilter extends FilterWidget
      * Add a set of attributes to existing tag attributes.
      * Same named attributes are replaced.
      *
-     * @param array $attributes Name-value set of attributes.
+     * @param array<string, mixed> $attributes Name-value set of attributes.
      *
      * @return self New instance with added attributes.
      *
@@ -34,7 +34,7 @@ final class TextInputFilter extends FilterWidget
     /**
      * Replace attributes with a new set.
      *
-     * @param array $attributes Name-value set of attributes.
+     * @param array<string, mixed> $attributes Name-value set of attributes.
      *
      * @return self New instance with replaced attributes.
      *
