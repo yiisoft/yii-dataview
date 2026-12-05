@@ -40,7 +40,7 @@ final class ActionColumnRenderer implements ColumnRendererInterface
      * @param callable|null $urlCreator Callback for generating button URLs.
      * @param array|null $buttons Action buttons configuration.
      * @param array|string|null $buttonClass CSS class(es) for buttons.
-     * @param array $buttonAttributes Default HTML attributes for buttons.
+     * @param array<string, mixed> $buttonAttributes Default HTML attributes for buttons.
      * @param string|null $template Template for rendering buttons.
      * @param string|null $before Content to prepend to buttons.
      * @param string|null $after Content to append to buttons.
@@ -197,6 +197,7 @@ final class ActionColumnRenderer implements ColumnRendererInterface
             $class = $button->class;
         }
 
+        /** @var array<string, mixed> $attributes */
         if ($class === false) {
             Html::addCssClass($attributes, $this->buttonClass);
         } else {

@@ -31,7 +31,7 @@ final class Cell
     /**
      * Creates a new cell instance.
      *
-     * @param array $attributes HTML attributes for the cell as name-value pairs.
+     * @param array<string, mixed> $attributes HTML attributes for the cell as name-value pairs.
      * @param bool|null $encode Whether to encode content. See {@see encode()} for details.
      * @param string|Stringable ...$content Cell content items. Multiple items can be provided
      * and will be concatenated when rendered.
@@ -124,7 +124,7 @@ final class Cell
      * This method merges new attributes with existing ones. If an attribute
      * already exists, it will be replaced with the new value.
      *
-     * @param array $attributes HTML attributes as name-value pairs.
+     * @param array<string, mixed> $attributes HTML attributes as name-value pairs.
      *
      * @return self New instance with merged attributes.
      */
@@ -141,7 +141,7 @@ final class Cell
      * Unlike {@see addAttributes()}, this method completely replaces all existing
      * attributes with the new set.
      *
-     * @param array $attributes HTML attributes as name-value pairs.
+     * @param array<string, mixed> $attributes HTML attributes as name-value pairs.
      *
      * @return self New instance with replaced attributes.
      */
@@ -183,14 +183,17 @@ final class Cell
     public function addClass(string|array|null $class): self
     {
         $new = clone $this;
-        Html::addCssClass($new->attributes, $class);
+        $attributes = $new->attributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->attributes = $attributes;
         return $new;
     }
 
     /**
      * Get cell HTML attributes.
      *
-     * @return array HTML attributes as name-value pairs.
+     * @return array<string, mixed> HTML attributes as name-value pairs.
      */
     public function getAttributes(): array
     {

@@ -81,10 +81,10 @@ final class ActionColumn implements ColumnInterface
      * of {@see ActionButton} or a callable with the following signature:
      * `function(string $url, DataContext $context): string`.
      * @param array|null $visibleButtons Array of button visibility rules.
-     * @param array $columnAttributes HTML attributes for the column cells.
-     * @param array $headerAttributes HTML attributes for the header cell.
-     * @param array $bodyAttributes HTML attributes for the body cells.
-     * @param array $footerAttributes HTML attributes for the footer cell.
+     * @param array<string, mixed> $columnAttributes HTML attributes for the column cells.
+     * @param array<string, mixed> $headerAttributes HTML attributes for the header cell.
+     * @param array<string, mixed> $bodyAttributes HTML attributes for the body cells.
+     * @param array<string, mixed> $footerAttributes HTML attributes for the footer cell.
      * @param bool $visible Whether the column is visible.
      *
      * @psalm-param TContent $content

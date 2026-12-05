@@ -2,7 +2,7 @@
 
 ## 1.3.1 under development
 
-- no changes in this release.
+- Bug #372: Fix Psalm errors with `yiisoft/html` 4.3.0 by typing attribute arrays as `array<string, mixed>` (@rossaddison)
 
 ## 1.3.0 September 15, 2026
 

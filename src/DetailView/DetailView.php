@@ -43,12 +43,14 @@ final class DetailView extends Widget
 
     /** @psalm-var non-empty-string|null */
     private ?string $containerTag = null;
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
     private string $prepend = '';
     private string $append = '';
 
     /** @psalm-var non-empty-string|null */
     private ?string $listTag = 'dl';
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     /** @psalm-var non-empty-string|null */
@@ -133,7 +135,7 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for container.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     public function containerAttributes(array $attributes): self
     {
@@ -185,7 +187,7 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for the list set.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     public function listAttributes(array $attributes): self
     {
@@ -442,6 +444,8 @@ final class DetailView extends Widget
             return $content;
         }
 
+        /** @var array<string, mixed> $attributes */
+
         $attributes = array_merge(
             $this->fieldAttributes instanceof Closure
                 ? ($this->fieldAttributes)($context)
@@ -470,6 +474,7 @@ final class DetailView extends Widget
         }
 
         $context = new LabelContext($field, $this->data);
+        /** @var array<string, mixed> $attributes */
         $attributes = array_merge(
             $this->labelAttributes instanceof Closure
                 ? ($this->labelAttributes)($context)
@@ -501,6 +506,7 @@ final class DetailView extends Widget
         }
 
         $context = new ValueContext($field, $this->data, $value);
+        /** @var array<string, mixed> $attributes */
         $attributes = array_merge(
             $this->valueAttributes instanceof Closure
                 ? ($this->valueAttributes)($context)

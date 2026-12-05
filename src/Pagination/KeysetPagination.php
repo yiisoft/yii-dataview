@@ -34,22 +34,27 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
      * @psalm-var non-empty-string|null
      */
     private ?string $containerTag = 'nav';
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
 
     /**
      * @psalm-var non-empty-string|null
      */
     private ?string $listTag = null;
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     /**
      * @psalm-var non-empty-string|null
      */
     private ?string $itemTag = null;
+    /** @var array<string, mixed> */
     private array $itemAttributes = [];
     private ?string $disabledItemClass = null;
 
+    /** @var array<string, mixed> */
     private array $linkAttributes = [];
+    /** @var array<string, mixed> */
     private array $disabledLinkAttributes = [];
 
     private string|Stringable $labelPrevious = '⟨';
@@ -143,7 +148,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets the container element attributes.
      *
-     * @param array $attributes HTML attributes for the container element.
+     * @param array<string, mixed> $attributes HTML attributes for the container element.
      *
      * @return self New instance with the specified container attributes.
      */
@@ -178,7 +183,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets the list element attributes.
      *
-     * @param array $attributes HTML attributes for the list element.
+     * @param array<string, mixed> $attributes HTML attributes for the list element.
      *
      * @return self New instance with the specified list attributes.
      */
@@ -213,7 +218,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets the item element attributes.
      *
-     * @param array $attributes HTML attributes for the item elements.
+     * @param array<string, mixed> $attributes HTML attributes for the item elements.
      *
      * @return self New instance with the specified item attributes.
      */
@@ -241,7 +246,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets the link attributes.
      *
-     * @param array $attributes HTML attributes for the "previous"/"next" control.
+     * @param array<string, mixed> $attributes HTML attributes for the "previous"/"next" control.
      *
      * @return self New instance with the specified link attributes.
      */
@@ -268,7 +273,10 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->linkAttributes['class'] = [];
-        Html::addCssClass($new->linkAttributes, $class);
+        $attributes = $new->linkAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->linkAttributes = $attributes;
         return $new;
     }
 
@@ -284,14 +292,17 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     public function addLinkClass(BackedEnum|string|null ...$class): self
     {
         $new = clone $this;
-        Html::addCssClass($new->linkAttributes, $class);
+        $attributes = $new->linkAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->linkAttributes = $attributes;
         return $new;
     }
 
     /**
      * Sets HTML attributes for a disabled "previous"/"next" control, layered on top of {@see linkAttributes()}.
      *
-     * @param array $attributes HTML attributes for the `span` element of a disabled control.
+     * @param array<string, mixed> $attributes HTML attributes for the `span` element of a disabled control.
      *
      * @return self New instance with the specified disabled link attributes.
      */
@@ -315,7 +326,10 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->disabledLinkAttributes['class'] = [];
-        Html::addCssClass($new->disabledLinkAttributes, $class);
+        $attributes = $new->disabledLinkAttributes;
+        Html::addCssClass($attributes, $class);
+        /** @var array<string, mixed> $attributes */
+        $new->disabledLinkAttributes = $attributes;
         return $new;
     }
 
@@ -486,6 +500,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
             }
             $linkAttributes = array_merge($defaults, $linkAttributes);
         }
+        /** @var array<string, mixed> $linkAttributes */
         $element = $isDisabled
             ? Html::span($label, $linkAttributes)
             : Html::a($label, $url, $linkAttributes);

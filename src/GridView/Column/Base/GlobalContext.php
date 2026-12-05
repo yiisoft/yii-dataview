@@ -43,7 +43,7 @@ final class GlobalContext
      * @param string|null $sortableHeaderDescClass CSS class for descending sort headers.
      * @param string|Stringable $sortableHeaderDescPrepend Content to prepend to descending sort headers.
      * @param string|Stringable $sortableHeaderDescAppend Content to append to descending sort headers.
-     * @param array $sortableLinkAttributes HTML attributes for sort links.
+     * @param array<string, mixed> $sortableLinkAttributes HTML attributes for sort links.
      * @param string|null $sortableLinkAscClass CSS class for ascending sort links.
      * @param string|null $sortableLinkDescClass CSS class for descending sort links.
      * @param PageToken|null $pageToken Current page token for pagination.
