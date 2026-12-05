@@ -2,7 +2,7 @@
 
 ## 1.3.1 under development
 
-- no changes in this release.
+- New #373: Add `SliderPagination` and `SliderPageSize` widgets that use a range input, with delegated JavaScript for strict CSP (@rossaddison)
 
 ## 1.3.0 September 15, 2026
 

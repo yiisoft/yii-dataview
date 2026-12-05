@@ -28,9 +28,9 @@ through your asset pipeline of choice:
 
 Since this is an external script, make sure the URL it is served from is allowed by your `script-src` policy.
 
-It listens for `change` events on the document and reacts to the marker attributes rendered by the built-in
-widgets below. A custom widget implementing `UseInlineJsInterface` needs its own listener for its own marker
-attribute.
+It listens for `change` events on the document, and for `input` events, which the sliders use to update their
+read-out while dragging. It reacts to the marker attributes rendered by the built-in widgets below. A custom widget implementing
+`UseInlineJsInterface` needs its own listener for its own marker attribute.
 
 ## `UseInlineJsInterface`
 
@@ -50,13 +50,15 @@ UseInlineJsTrait;` and to check `$this->useInlineJs` when rendering.
 
 ## Built-in widgets
 
-Three built-in widgets implement `UseInlineJsInterface`:
+Five built-in widgets implement `UseInlineJsInterface`:
 
 | Widget | Inline behavior |
 |---|---|
 | `\Yiisoft\Yii\DataView\Filter\Widget\DropdownFilter` | Submits the filter form. |
 | `\Yiisoft\Yii\DataView\PageSize\SelectPageSize` | Redirects to the URL for the selected page size. |
 | `\Yiisoft\Yii\DataView\PageSize\InputPageSize` | Same as `SelectPageSize`. |
+| `\Yiisoft\Yii\DataView\PageSize\SliderPageSize` | Redirects to the URL for the chosen page size when the slider is released. |
+| `\Yiisoft\Yii\DataView\Pagination\SliderPagination` | Redirects to the URL of the chosen page when the slider is released. |
 
 ```php
 ->pageSizeWidget(SelectPageSize::widget()->useInlineJs(false))
