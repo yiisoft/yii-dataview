@@ -179,6 +179,57 @@ HTML structure:
 - `itemTag(?string $tag)` - Tag wrapping each link (or the disabled `<span>`). Default: `null`. Common value: `'li'`.
 - `itemAttributes(array $attributes)` - HTML attributes for item tags.
 
+## Slider Pagination
+
+`SliderPagination` is an alternative to `OffsetPagination` for touch screens, where a row of small page links is hard
+to hit. It renders a "previous" link, a range input from the first to the last page, a read-out such as `2 / 18`, and a
+"next" link. Dragging the thumb moves the read-out; the page is loaded when the thumb is released, so one drag is
+one request. The "previous" and "next" links stay, so it still works with a click, with a keyboard and, as plain links,
+without JavaScript.
+
+It supports `OffsetPaginator` only, because a slider needs random access by page number. With any other paginator it
+throws `PaginatorNotSupportedException`, as `OffsetPagination` does for a keyset paginator.
+
+```php
+<?php
+use Yiisoft\Yii\DataView\GridView\GridView;
+use Yiisoft\Yii\DataView\Pagination\SliderPagination;
+?>
+
+<?= GridView::widget()
+    ->dataReader($paginator)
+    ->paginationWidget(
+        SliderPagination::widget()
+            ->sliderAttributes(['class' => 'form-range'])
+            ->containerAttributes(['class' => 'd-flex align-items-center gap-2'])
+    )
+?>
+```
+
+The widget draws no orientation of its own. A range input can be laid out along the vertical axis with CSS
+(`writing-mode: vertical-lr`), so the same markup can serve a vertical strip on a phone held upright and a horizontal bar
+on one held sideways. The package ships no CSS.
+
+Methods (all return a new immutable instance):
+
+- `showOnSinglePage(bool $show = true)` - Show the slider even when all data fits on one page. Default: `false`.
+- `containerAttributes(array $attributes)` - HTML attributes for the `<nav>` that wraps the controls.
+- `sliderAttributes(array $attributes)` - HTML attributes for the range input.
+- `outputAttributes(array $attributes)` - HTML attributes for the `<output>` that shows "page / total".
+- `linkAttributes(array $attributes)` - HTML attributes for the "previous" and "next" controls.
+- `disabledLinkAttributes(array $attributes)` - HTML attributes added to a control that cannot be used, layered on top
+  of `linkAttributes()`.
+- `labelPrevious(string|Stringable $label)` - Label for the "previous" control. Default: `'⟨'`.
+- `labelNext(string|Stringable $label)` - Label for the "next" control. Default: `'⟩'`.
+- `ariaLabelNav(?string $label)`, `ariaLabelSlider(?string $label)`, `ariaLabelPrevious(?string $label)`,
+  `ariaLabelNext(?string $label)` - The `aria-label` of each part, applied when accessibility is enabled. Pass `null` to
+  omit one.
+- `useInlineJs(bool $enabled)` - See [CSP and inline JavaScript](csp.md). With `false` the range input gets the marker
+  attribute `data-yii-dataview-pagination-slider` and the delegated script moves the page.
+
+At the first page the "previous" control, and at the last page the "next" control, has no URL and is rendered as a
+`<span>` instead of an `<a>` element.
+
 ## Accessibility
 
 Both pagination widgets render an HTML `nav` landmark, and — when accessibility is enabled (via the view's
@@ -296,3 +347,52 @@ use Yiisoft\Yii\DataView\PageSize\InputPageSize;
 
 - `attributes(array $attributes)` - Replace all HTML attributes on the `<input>` element.
 - `addAttributes(array $attributes)` - Merge additional attributes into existing ones.
+
+### SliderPageSize widget
+
+`SliderPageSize` renders a range input for choosing a page size from a predefined list, for touch screens where a
+`<select>` is a small target. Pair it with an array constraint. The slider moves over the listed sizes as steps, so they
+need not be evenly spaced, and the page is reloaded with the chosen size when the thumb is released. A read-out next to
+the slider shows the size.
+
+```php
+<?php
+use Yiisoft\Yii\DataView\GridView\GridView;
+use Yiisoft\Yii\DataView\PageSize\SliderPageSize;
+?>
+
+<?= GridView::widget()
+    ->dataReader($paginator)
+    ->pageSizeConstraint([1, 3, 5, 25, 50, 100, 250])
+    ->pageSizeWidget(SliderPageSize::widget())
+    ->pageSizeTemplate('{widget}')
+?>
+```
+
+The size in use is always one of the steps: when the paginator's size is not in the constraint it is added, so the thumb
+never shows a size that is not in effect. When the constraint is not a list of at least two positive integers, nothing
+is rendered.
+
+With `popover()`, the slider is not always on show. A button with the size in effect opens it in a panel, using the
+browser's own `popover` attribute, so it closes on a tap outside it or on Escape and the control takes one button's room
+on a narrow screen. Where the panel appears is up to your stylesheet; the browser centres it until CSS anchors it to the
+button.
+
+```php
+SliderPageSize::widget()->popover(true, 'my-page-size-panel')
+```
+
+Methods (all return a new immutable instance):
+
+- `attributes(array $attributes)` - Replace all HTML attributes on the range input.
+- `addAttributes(array $attributes)` - Merge additional attributes into existing ones.
+- `containerAttributes(array $attributes)` - HTML attributes for the `<div>` around the controls.
+- `outputAttributes(array $attributes)` - HTML attributes for the `<output>` that shows the size.
+- `popover(bool $enabled = true, ?string $id = null)` - Put the slider in a panel that a button opens. The `id` must be
+  unique on the page. Without one, the range input's own `id` with `-popover` added is used, or else a numbered
+  `page-size-popover-N`, so that several sliders on one page do not share a panel.
+- `toggleAttributes(array $attributes)` - HTML attributes for the button. Only used with `popover()`.
+- `popoverAttributes(array $attributes)` - HTML attributes for the panel. Only used with `popover()`.
+- `ariaLabel(?string $label)` - The `aria-label` of the range input. Default: `'Items per page'`. Pass `null` to omit it.
+- `useInlineJs(bool $enabled)` - See [CSP and inline JavaScript](csp.md). With `false` the range input gets the marker
+  attribute `data-yii-dataview-page-size-slider` and the delegated script reloads the page.
