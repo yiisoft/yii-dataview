@@ -266,7 +266,7 @@ final class SliderPagination extends Widget implements PaginationWidgetInterface
             // oninput only moves the "page / total" beside the thumb; onchange, fired on release, loads the page
             $attributes['oninput'] = 'this.nextElementSibling.value = this.value + " / " + this.max';
             $attributes['onchange'] = 'window.location.href = this.value == 1 ? this.dataset.firstPageUrl'
-                . ' : this.dataset.urlPattern.replace("' . PaginationContext::URL_PLACEHOLDER . '", this.value)';
+                . ' : this.dataset.urlPattern.replaceAll("' . PaginationContext::URL_PLACEHOLDER . '", this.value)';
         } else {
             $attributes[self::DELEGATED_MARKER] = true;
         }

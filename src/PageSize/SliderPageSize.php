@@ -17,6 +17,7 @@ use function count;
 use function implode;
 use function is_array;
 use function is_int;
+use function is_string;
 use function sort;
 
 /**
@@ -56,8 +57,13 @@ final class SliderPageSize extends Widget implements PageSizeWidgetInterface, Us
     /** @var array<string, mixed> */
     private array $popoverAttributes = [];
     private bool $popover = false;
-    private string $popoverId = 'page-size-popover';
+    private ?string $popoverId = null;
     private ?string $ariaLabel = 'Items per page';
+
+    /**
+     * Numbers the panels of the sliders that were given no id, so that two of them on one page do not share one.
+     */
+    private static int $popoverCounter = 0;
 
     /**
      * Adds a set of attributes to the existing attributes of the range input. Same named attributes are replaced.
@@ -119,11 +125,13 @@ final class SliderPageSize extends Widget implements PageSizeWidgetInterface, Us
      * Puts the slider in a panel that a button opens, instead of always showing it.
      *
      * @param bool $enabled Whether to use the panel.
-     * @param string $id The `id` of the panel, which the button points at. It must be unique on the page.
+     * @param string|null $id The `id` of the panel, which the button points at. It must be unique on the page. When
+     * `null`, the `id` of the range input with `-popover` added is used, or, when the input has none, a numbered
+     * `page-size-popover-N`, so that several sliders on one page do not share a panel.
      *
      * @return self New instance with the panel switched on or off.
      */
-    public function popover(bool $enabled = true, string $id = 'page-size-popover'): self
+    public function popover(bool $enabled = true, ?string $id = null): self
     {
         $new = clone $this;
         $new->popover = $enabled;
@@ -187,7 +195,13 @@ final class SliderPageSize extends Widget implements PageSizeWidgetInterface, Us
             return '';
         }
 
+        // A size that is not positive is not added to the steps (see sizes()), so it has no position: the thumb, the
+        // read-out and the button then show the first step together instead of the thumb and the read-out disagreeing.
         $position = array_search($context->currentValue, $sizes, true);
+        if ($position === false) {
+            $position = 0;
+        }
+        $shownSize = $sizes[$position];
         $attributes = array_merge($this->attributes, [
             'min' => 0,
             'max' => count($sizes) - 1,
@@ -205,13 +219,13 @@ final class SliderPageSize extends Widget implements PageSizeWidgetInterface, Us
             $attributes['oninput'] = 'this.nextElementSibling.value = this.dataset.pageSizes.split(",")[this.value]';
             $attributes['onchange'] = 'var size = this.dataset.pageSizes.split(",")[this.value];'
                 . ' window.location.href = size == this.dataset.defaultPageSize ? this.dataset.defaultUrl'
-                . ' : this.dataset.urlPattern.replace("' . PageSizeContext::URL_PLACEHOLDER . '", size)';
+                . ' : this.dataset.urlPattern.replaceAll("' . PageSizeContext::URL_PLACEHOLDER . '", size)';
         } else {
             $attributes[self::DELEGATED_MARKER] = true;
         }
 
         $input = Html::input('range', null, (string) $position, $attributes);
-        $output = Html::tag('output', (string) $context->currentValue, $this->outputAttributes);
+        $output = Html::tag('output', (string) $shownSize, $this->outputAttributes);
 
         if (!$this->popover) {
             return Html::div()
@@ -220,20 +234,34 @@ final class SliderPageSize extends Widget implements PageSizeWidgetInterface, Us
                 ->render();
         }
 
-        $toggleAttributes = array_merge($this->toggleAttributes, ['popovertarget' => $this->popoverId]);
+        $popoverId = $this->popoverId ?? $this->defaultPopoverId();
+        $toggleAttributes = array_merge($this->toggleAttributes, ['popovertarget' => $popoverId]);
         if ($this->ariaLabel !== null && !array_key_exists('aria-label', $toggleAttributes)) {
-            $toggleAttributes['aria-label'] = $this->ariaLabel . ': ' . $context->currentValue;
+            $toggleAttributes['aria-label'] = $this->ariaLabel . ': ' . $shownSize;
         }
         // type last: attributes() replaces all of them, and a button without a type submits the form it is in
-        $toggle = Html::button((string) $context->currentValue)->attributes($toggleAttributes)->type('button');
+        $toggle = Html::button((string) $shownSize)->attributes($toggleAttributes)->type('button');
         $panel = Html::div()
-            ->attributes(array_merge($this->popoverAttributes, ['id' => $this->popoverId, 'popover' => true]))
+            ->attributes(array_merge($this->popoverAttributes, ['id' => $popoverId, 'popover' => true]))
             ->content($input, $output);
 
         return Html::div()
             ->attributes($this->containerAttributes)
             ->content($toggle, $panel)
             ->render();
+    }
+
+    /**
+     * The panel's `id` when none was given: the range input's own `id` with `-popover` added, or else a numbered one.
+     */
+    private function defaultPopoverId(): string
+    {
+        $inputId = $this->attributes['id'] ?? null;
+        if (is_string($inputId) && $inputId !== '') {
+            return $inputId . '-popover';
+        }
+
+        return 'page-size-popover-' . ++self::$popoverCounter;
     }
 
     /**

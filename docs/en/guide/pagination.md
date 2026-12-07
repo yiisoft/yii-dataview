@@ -388,8 +388,9 @@ Methods (all return a new immutable instance):
 - `addAttributes(array $attributes)` - Merge additional attributes into existing ones.
 - `containerAttributes(array $attributes)` - HTML attributes for the `<div>` around the controls.
 - `outputAttributes(array $attributes)` - HTML attributes for the `<output>` that shows the size.
-- `popover(bool $enabled = true, string $id = 'page-size-popover')` - Put the slider in a panel that a button opens.
-  The `id` must be unique on the page.
+- `popover(bool $enabled = true, ?string $id = null)` - Put the slider in a panel that a button opens. The `id` must be
+  unique on the page. Without one, the range input's own `id` with `-popover` added is used, or else a numbered
+  `page-size-popover-N`, so that several sliders on one page do not share a panel.
 - `toggleAttributes(array $attributes)` - HTML attributes for the button. Only used with `popover()`.
 - `popoverAttributes(array $attributes)` - HTML attributes for the panel. Only used with `popover()`.
 - `ariaLabel(?string $label)` - The `aria-label` of the range input. Default: `'Items per page'`. Pass `null` to omit it.

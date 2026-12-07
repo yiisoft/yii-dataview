@@ -22,7 +22,7 @@ document.addEventListener('change', (event) => {
         const size = target.dataset.pageSizes.split(',')[target.value];
         window.location.href = size == target.dataset.defaultPageSize
             ? target.dataset.defaultUrl
-            : target.dataset.urlPattern.replace('YII-DATAVIEW-PAGE-SIZE-PLACEHOLDER', size);
+            : target.dataset.urlPattern.replaceAll('YII-DATAVIEW-PAGE-SIZE-PLACEHOLDER', size);
         return;
     }
 
@@ -30,7 +30,7 @@ document.addEventListener('change', (event) => {
     if (target.hasAttribute('data-yii-dataview-pagination-slider')) {
         window.location.href = target.value == 1
             ? target.dataset.firstPageUrl
-            : target.dataset.urlPattern.replace('YII-DATAVIEW-PAGE-PLACEHOLDER', target.value);
+            : target.dataset.urlPattern.replaceAll('YII-DATAVIEW-PAGE-PLACEHOLDER', target.value);
         return;
     }
 

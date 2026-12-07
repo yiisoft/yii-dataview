@@ -14,19 +14,22 @@ use Yiisoft\Yii\DataView\Pagination\PaginationContext;
 use Yiisoft\Yii\DataView\Pagination\PaginatorNotSetException;
 use Yiisoft\Yii\DataView\Pagination\PaginatorNotSupportedException;
 use Yiisoft\Yii\DataView\Pagination\SliderPagination;
+use Yiisoft\Yii\DataView\Tests\Support\ElementAssertTrait;
 
 /**
  * 55 rows at 10 a page make 6 pages.
  */
 final class SliderPaginationTest extends TestCase
 {
+    use ElementAssertTrait;
+
     public function testBase(): void
     {
         $html = $this->createWidget(page: 3)->render();
 
         $this->assertSame(
             <<<HTML
-            <nav><a href="/page/2">⟨</a><input type="range" value="3" min="1" max="6" step="1" data-url-pattern="/page/YII-DATAVIEW-PAGE-PLACEHOLDER" data-first-page-url="/" oninput="this.nextElementSibling.value = this.value + &quot; / &quot; + this.max" onchange="window.location.href = this.value == 1 ? this.dataset.firstPageUrl : this.dataset.urlPattern.replace(&quot;YII-DATAVIEW-PAGE-PLACEHOLDER&quot;, this.value)"><output>3 / 6</output><a href="/page/4">⟩</a></nav>
+            <nav><a href="/page/2">⟨</a><input type="range" value="3" min="1" max="6" step="1" data-url-pattern="/page/YII-DATAVIEW-PAGE-PLACEHOLDER" data-first-page-url="/" oninput="this.nextElementSibling.value = this.value + &quot; / &quot; + this.max" onchange="window.location.href = this.value == 1 ? this.dataset.firstPageUrl : this.dataset.urlPattern.replaceAll(&quot;YII-DATAVIEW-PAGE-PLACEHOLDER&quot;, this.value)"><output>3 / 6</output><a href="/page/4">⟩</a></nav>
             HTML,
             $html,
         );
@@ -223,9 +226,9 @@ final class SliderPaginationTest extends TestCase
             ->disabledLinkAttributes(['class' => 'off'])
             ->render();
 
-        $this->assertStringContainsString('<nav class="bar">', $html);
-        $this->assertStringContainsString('class="thumb"', $html);
-        $this->assertStringContainsString('<output class="num">', $html);
+        $this->assertElementAttribute($html, '//nav', 'class', 'bar');
+        $this->assertElementAttribute($html, '//input[@type="range"]', 'class', 'thumb');
+        $this->assertElementAttribute($html, '//output', 'class', 'num');
         $this->assertStringContainsString('<a class="lnk" href="/page/2">Next</a>', $html);
         $this->assertStringContainsString('<span class="off">Prev</span>', $html);
     }

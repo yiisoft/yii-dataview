@@ -9,16 +9,19 @@ use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Yiisoft\Yii\DataView\PageSize\PageSizeContext;
 use Yiisoft\Yii\DataView\PageSize\SliderPageSize;
+use Yiisoft\Yii\DataView\Tests\Support\ElementAssertTrait;
 
 final class SliderPageSizeTest extends TestCase
 {
+    use ElementAssertTrait;
+
     public function testBase(): void
     {
         $html = $this->createWidget(25)->render();
 
         $this->assertSame(
             <<<HTML
-            <div><input type="range" value="3" min="0" max="6" step="1" data-page-sizes="1,3,5,25,50,100,250" data-default-page-size="10" data-url-pattern="/test?pagesize=YII-DATAVIEW-PAGE-SIZE-PLACEHOLDER" data-default-url="/test" aria-label="Items per page" oninput="this.nextElementSibling.value = this.dataset.pageSizes.split(&quot;,&quot;)[this.value]" onchange="var size = this.dataset.pageSizes.split(&quot;,&quot;)[this.value]; window.location.href = size == this.dataset.defaultPageSize ? this.dataset.defaultUrl : this.dataset.urlPattern.replace(&quot;YII-DATAVIEW-PAGE-SIZE-PLACEHOLDER&quot;, size)"><output>25</output></div>
+            <div><input type="range" value="3" min="0" max="6" step="1" data-page-sizes="1,3,5,25,50,100,250" data-default-page-size="10" data-url-pattern="/test?pagesize=YII-DATAVIEW-PAGE-SIZE-PLACEHOLDER" data-default-url="/test" aria-label="Items per page" oninput="this.nextElementSibling.value = this.dataset.pageSizes.split(&quot;,&quot;)[this.value]" onchange="var size = this.dataset.pageSizes.split(&quot;,&quot;)[this.value]; window.location.href = size == this.dataset.defaultPageSize ? this.dataset.defaultUrl : this.dataset.urlPattern.replaceAll(&quot;YII-DATAVIEW-PAGE-SIZE-PLACEHOLDER&quot;, size)"><output>25</output></div>
             HTML,
             $html,
         );
@@ -167,21 +170,25 @@ final class SliderPageSizeTest extends TestCase
             ->addAttributes(['id' => 'size'])
             ->render();
 
-        $this->assertStringContainsString('class="one"', $html);
-        $this->assertStringContainsString('id="size"', $html);
+        $this->assertElementAttribute($html, '//input[@type="range"]', 'class', 'one');
+        $this->assertElementAttribute($html, '//input[@type="range"]', 'id', 'size');
     }
 
     public function testContainerAndOutputAttributes(): void
     {
         $widget = $this->createWidget();
 
-        $this->assertStringContainsString(
-            '<div class="box">',
+        $this->assertElementAttribute(
             $widget->containerAttributes(['class' => 'box'])->render(),
+            '/html/body/div',
+            'class',
+            'box',
         );
-        $this->assertStringContainsString(
-            '<output class="num">',
+        $this->assertElementAttribute(
             $widget->outputAttributes(['class' => 'num'])->render(),
+            '//output',
+            'class',
+            'num',
         );
     }
 
@@ -250,16 +257,53 @@ final class SliderPageSizeTest extends TestCase
         );
     }
 
-    public function testPopoverIdHasADefaultAndCanBeChanged(): void
+    public function testPopoverIdCanBeSet(): void
     {
-        $this->assertStringContainsString(
-            'popovertarget="page-size-popover"',
-            $this->createWidget()->popover()->render(),
-        );
-        $this->assertStringContainsString(
-            'id="x"',
-            $this->createWidget()->popover(true, 'x')->render(),
-        );
+        $html = $this->createWidget()->popover(true, 'x')->render();
+
+        $this->assertElementAttribute($html, '//button', 'popovertarget', 'x');
+        $this->assertElementAttribute($html, '//div[@popover]', 'id', 'x');
+    }
+
+    public function testPopoverIdIsDerivedFromTheInputIdWhenNoneIsGiven(): void
+    {
+        $html = $this->createWidget()->addAttributes(['id' => 'rows'])->popover()->render();
+
+        $this->assertElementAttribute($html, '//button', 'popovertarget', 'rows-popover');
+        $this->assertElementAttribute($html, '//div[@popover]', 'id', 'rows-popover');
+    }
+
+    public function testPopoversOfSlidersWithoutAnIdDoNotShareOne(): void
+    {
+        $first = $this->createWidget()->popover()->render();
+        $second = $this->createWidget()->popover()->render();
+
+        $firstId = $this->element($first, '//div[@popover]')->getAttribute('id');
+        $secondId = $this->element($second, '//div[@popover]')->getAttribute('id');
+
+        $this->assertMatchesRegularExpression('/^page-size-popover-\d+$/', $firstId);
+        $this->assertNotSame($firstId, $secondId);
+        // the button of each points at its own panel
+        $this->assertElementAttribute($first, '//button', 'popovertarget', $firstId);
+        $this->assertElementAttribute($second, '//button', 'popovertarget', $secondId);
+    }
+
+    public function testNonPositiveCurrentSizeShowsTheFirstStepEverywhere(): void
+    {
+        $html = $this->createWidget(0, [5, 10, 20])->popover(true, 'p')->render();
+
+        // the thumb is on the first step and the button and read-out say the size of that step
+        $this->assertElementAttribute($html, '//input[@type="range"]', 'value', '0');
+        $this->assertSame('5', $this->element($html, '//output')->textContent);
+        $this->assertSame('5', $this->element($html, '//button')->textContent);
+    }
+
+    public function testThumbAndReadOutAgreeWhenTheSizeIsNotPositiveWithoutAPopover(): void
+    {
+        $html = $this->createWidget(-3, [5, 10, 20])->render();
+
+        $this->assertElementAttribute($html, '//input[@type="range"]', 'value', '0');
+        $this->assertSame('5', $this->element($html, '//output')->textContent);
     }
 
     public function testPopoverCanBeSwitchedOff(): void
@@ -277,8 +321,10 @@ final class SliderPageSizeTest extends TestCase
             ->popoverAttributes(['class' => 'pop'])
             ->render();
 
-        $this->assertStringContainsString('class="btn"', $html);
-        $this->assertStringContainsString('class="pop"', $html);
+        $this->assertElementAttribute($html, '//button', 'class', 'btn');
+        $this->assertElementAttribute($html, '//div[@popover]', 'class', 'pop');
+        // and not on the slider inside the panel
+        $this->assertSame('', $this->element($html, '//input[@type="range"]')->getAttribute('class'));
     }
 
     public function testSliderInPopoverKeepsItsHandlers(): void
