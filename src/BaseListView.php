@@ -138,7 +138,9 @@ abstract class BaseListView extends Widget
     private ?string $summaryTemplate = 'Page <b>{currentPage}</b> of <b>{totalPages}</b>';
 
     private ?PaginationWidgetInterface $paginationWidget = null;
+    /** @var array<string, mixed> */
     private array $offsetPaginationConfig = [];
+    /** @var array<string, mixed> */
     private array $keysetPaginationConfig = [];
 
     private ?PageSizeWidgetInterface $pageSizeWidget = null;
@@ -693,7 +695,7 @@ abstract class BaseListView extends Widget
     /**
      * Set configuration for offset pagination widget.
      *
-     * @param array $config Widget config.
+     * @param array<string, mixed> $config Widget config.
      */
     final public function offsetPaginationConfig(array $config): static
     {
@@ -705,7 +707,7 @@ abstract class BaseListView extends Widget
     /**
      * Set configuration for keyset pagination widget.
      *
-     * @param array $config Widget config.
+     * @param array<string, mixed> $config Widget config.
      */
     final public function keysetPaginationConfig(array $config): static
     {
