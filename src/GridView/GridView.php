@@ -86,9 +86,8 @@ final class GridView extends BaseListView
     private string $emptyCell = '&nbsp;';
 
     /**
-     * @var array HTML attributes for empty cells
+     * @var array<string, mixed> HTML attributes for empty cells
      */
-    /** @var array<string, mixed> */
     private array $emptyCellAttributes = [];
 
     /**
@@ -102,9 +101,8 @@ final class GridView extends BaseListView
     private bool $isFooterEnabled = false;
 
     /**
-     * @var array HTML attributes for footer row
+     * @var array<string, mixed> HTML attributes for footer row
      */
-    /** @var array<string, mixed> */
     private array $footerRowAttributes = [];
 
     /**
@@ -113,9 +111,8 @@ final class GridView extends BaseListView
     private bool $isHeaderEnabled = true;
 
     /**
-     * @var array HTML attributes for header row
+     * @var array<string, mixed> HTML attributes for header row
      */
-    /** @var array<string, mixed> */
     private array $headerRowAttributes = [];
 
     /**
@@ -125,9 +122,8 @@ final class GridView extends BaseListView
     private Closure|array $bodyRowAttributes = [];
 
     /**
-     * @var array HTML attributes for the table tag.
+     * @var array<string, mixed> HTML attributes for the table tag.
      */
-    /** @var array<string, mixed> */
     private array $tableAttributes = [];
 
     /**
@@ -136,27 +132,23 @@ final class GridView extends BaseListView
     private string|Stringable|null $caption = null;
 
     /**
-     * @var array HTML attributes for the `caption` tag.
+     * @var array<string, mixed> HTML attributes for the `caption` tag.
      */
-    /** @var array<string, mixed> */
     private array $captionAttributes = [];
 
     /**
-     * @var array HTML attributes for the tbody tag.
+     * @var array<string, mixed> HTML attributes for the tbody tag.
      */
-    /** @var array<string, mixed> */
     private array $tbodyAttributes = [];
 
     /**
-     * @var array HTML attributes for the header cell (th) tag.
+     * @var array<string, mixed> HTML attributes for the header cell (th) tag.
      */
-    /** @var array<string, mixed> */
     private array $headerCellAttributes = [];
 
     /**
-     * @var array HTML attributes for the body cell (td) tag.
+     * @var array<string, mixed> HTML attributes for the body cell (td) tag.
      */
-    /** @var array<string, mixed> */
     private array $bodyCellAttributes = [];
 
     /**
@@ -210,9 +202,8 @@ final class GridView extends BaseListView
     private string|Stringable $sortableHeaderDescAppend = '';
 
     /**
-     * @var array HTML attributes for sortable links.
+     * @var array<string, mixed> HTML attributes for sortable links.
      */
-    /** @var array<string, mixed> */
     private array $sortableLinkAttributes = [];
 
     /**
@@ -226,15 +217,13 @@ final class GridView extends BaseListView
     private ?string $sortableLinkDescClass = null;
 
     /**
-     * @var array HTML attributes for filter cells.
+     * @var array<string, mixed> HTML attributes for filter cells.
      */
-    /** @var array<string, mixed> */
     private array $filterCellAttributes = [];
 
     /**
-     * @var array HTML attributes for the filter row.
+     * @var array<string, mixed> HTML attributes for the filter row.
      */
-    /** @var array<string, mixed> */
     private array $filterRowAttributes = [];
 
     /**
@@ -243,13 +232,15 @@ final class GridView extends BaseListView
     private ?string $filterCellInvalidClass = null;
 
     /**
-     * @var array HTML attributes for filter error containers.
+     * @var array<string, mixed> HTML attributes for filter error containers.
      */
-    /** @var array<string, mixed> */
     private array $filterErrorsContainerAttributes = [];
 
     private string $filterFormId;
-    /** @var array<string, mixed> */
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $filterFormAttributes = [];
 
     /**
@@ -262,7 +253,9 @@ final class GridView extends BaseListView
      */
     private ?array $columnRenderersCache = null;
 
-    /** @var array<string, mixed> */
+    /**
+     * @var array<string, mixed>
+     */
     private array $noResultsCellAttributes = [];
 
     /**
@@ -361,7 +354,11 @@ final class GridView extends BaseListView
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Return new instance with the HTML attributes for the filter form.
+     *
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
+     *
+     * @return self New instance with the filter form attributes.
      */
     public function filterFormAttributes(array $attributes): self
     {
@@ -674,10 +671,7 @@ final class GridView extends BaseListView
     public function addTableClass(?string ...$class): self
     {
         $new = clone $this;
-        $attributes = $new->tableAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->tableAttributes = $attributes;
+        Html::addCssClass($new->tableAttributes, $class);
         return $new;
     }
 
@@ -719,10 +713,7 @@ final class GridView extends BaseListView
     public function addTbodyClass(?string ...$class): self
     {
         $new = clone $this;
-        $attributes = $new->tbodyAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->tbodyAttributes = $attributes;
+        Html::addCssClass($new->tbodyAttributes, $class);
         return $new;
     }
 
@@ -940,7 +931,11 @@ final class GridView extends BaseListView
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Return new instance with the HTML attributes for the no-results table cell.
+     *
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
+     *
+     * @return self New instance with the no-results cell attributes.
      */
     public function noResultsCellAttributes(array $attributes): self
     {
@@ -1321,7 +1316,6 @@ final class GridView extends BaseListView
             Html::addCssClass($attributes, $class);
         }
 
-        /** @var array<string, mixed> $attributes */
         return array_merge($attributes, $emptyCellAttributes);
     }
 

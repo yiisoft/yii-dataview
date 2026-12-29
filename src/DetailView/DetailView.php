@@ -445,7 +445,6 @@ final class DetailView extends Widget
         }
 
         /** @var array<string, mixed> $attributes */
-
         $attributes = array_merge(
             $this->fieldAttributes instanceof Closure
                 ? ($this->fieldAttributes)($context)

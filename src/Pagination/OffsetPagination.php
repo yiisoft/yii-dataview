@@ -149,7 +149,11 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Sets the container element attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the container element.
+     *
+     * @return self New instance with the specified container attributes.
      */
     public function containerAttributes(array $attributes): self
     {
@@ -170,7 +174,11 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Sets the list element attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the list element.
+     *
+     * @return self New instance with the specified list attributes.
      */
     public function listAttributes(array $attributes): self
     {
@@ -191,7 +199,11 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Sets the item element attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the item elements.
+     *
+     * @return self New instance with the specified item attributes.
      */
     public function itemAttributes(array $attributes): self
     {
@@ -215,7 +227,11 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Sets the link attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the page links.
+     *
+     * @return self New instance with the specified link attributes.
      */
     public function linkAttributes(array $attributes): self
     {
@@ -225,7 +241,11 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Adds HTML attributes to the existing link attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes to merge with the existing link attributes.
+     *
+     * @return self New instance with the added link attributes.
      */
     public function addLinkAttributes(array $attributes): self
     {
@@ -250,10 +270,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->linkAttributes['class'] = [];
-        $attributes = $new->linkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->linkAttributes = $attributes;
+        Html::addCssClass($new->linkAttributes, $class);
         return $new;
     }
 
@@ -270,10 +287,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     public function addLinkClass(BackedEnum|string|null ...$class): self
     {
         $new = clone $this;
-        $attributes = $new->linkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->linkAttributes = $attributes;
+        Html::addCssClass($new->linkAttributes, $class);
         return $new;
     }
 
@@ -293,10 +307,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->currentLinkAttributes['class'] = [];
-        $attributes = $new->currentLinkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->currentLinkAttributes = $attributes;
+        Html::addCssClass($new->currentLinkAttributes, $class);
         return $new;
     }
 
@@ -321,10 +332,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->disabledLinkAttributes['class'] = [];
-        $attributes = $new->disabledLinkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->disabledLinkAttributes = $attributes;
+        Html::addCssClass($new->disabledLinkAttributes, $class);
         return $new;
     }
 

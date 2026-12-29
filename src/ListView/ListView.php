@@ -256,7 +256,11 @@ final class ListView extends BaseListView
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * Return new instance with the HTML attributes for the no-results tag.
+     *
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
+     *
+     * @return self New instance with the no-results tag attributes.
      */
     public function noResultsAttributes(array $attributes): self
     {

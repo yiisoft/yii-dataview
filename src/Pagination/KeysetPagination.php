@@ -273,10 +273,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->linkAttributes['class'] = [];
-        $attributes = $new->linkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->linkAttributes = $attributes;
+        Html::addCssClass($new->linkAttributes, $class);
         return $new;
     }
 
@@ -292,10 +289,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     public function addLinkClass(BackedEnum|string|null ...$class): self
     {
         $new = clone $this;
-        $attributes = $new->linkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->linkAttributes = $attributes;
+        Html::addCssClass($new->linkAttributes, $class);
         return $new;
     }
 
@@ -326,10 +320,7 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
     {
         $new = clone $this;
         $new->disabledLinkAttributes['class'] = [];
-        $attributes = $new->disabledLinkAttributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->disabledLinkAttributes = $attributes;
+        Html::addCssClass($new->disabledLinkAttributes, $class);
         return $new;
     }
 

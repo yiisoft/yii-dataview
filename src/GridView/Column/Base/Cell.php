@@ -183,10 +183,7 @@ final class Cell
     public function addClass(string|array|null $class): self
     {
         $new = clone $this;
-        $attributes = $new->attributes;
-        Html::addCssClass($attributes, $class);
-        /** @var array<string, mixed> $attributes */
-        $new->attributes = $attributes;
+        Html::addCssClass($new->attributes, $class);
         return $new;
     }
 
