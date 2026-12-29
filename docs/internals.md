@@ -1,5 +1,28 @@
 # Internals
 
+## Demo
+
+The `demo/` directory contains a small standalone demo app that uses the package directly from `src/` and demonstrates
+`GridView`, `ListView`, and `DetailView` with the bundled `bootstrap5` theme. It relies on the root `vendor/` directory,
+so install the package dependencies first if needed:
+
+```shell
+composer install
+```
+
+Run the demo with the system PHP built-in server:
+
+```shell
+cd demo
+make up
+```
+
+The demo is available at `http://127.0.0.1:8080/`. PHP binary, host, and port can be overridden, for example:
+
+```shell
+make up PHP=php8.5 PORT=8081
+```
+
 ## Unit testing
 
 The package is tested with [PHPUnit](https://phpunit.de/). To run tests:
