@@ -206,7 +206,6 @@ final class DataColumnRenderer implements FilterableColumnRendererInterface, Sor
         }
 
         if (is_callable($column->bodyAttributes)) {
-            /** @var array<string, mixed> $attributes Remove annotation after fix https://github.com/vimeo/psalm/issues/11062 */
             $attributes = ($column->bodyAttributes)(
                 $context->data,
                 $context,
@@ -223,7 +222,6 @@ final class DataColumnRenderer implements FilterableColumnRendererInterface, Sor
             $cell = $cell->rowHeader();
         }
 
-        /** @var array<string, mixed> $attributes */
         return $cell
             ->addAttributes($attributes)
             ->addClass($bodyClass)

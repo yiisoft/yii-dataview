@@ -37,7 +37,7 @@ use function is_string;
  *
  * @psalm-type ItemAffixClosure = Closure(array|object, ListItemContext): (string|Stringable)
  * @psalm-type ItemViewClosure = Closure(array|object, ListItemContext): (string|Stringable)
- * @psalm-type ItemAttributesClosure = Closure(array|object, ListItemContext): array
+ * @psalm-type ItemAttributesClosure = Closure(array|object, ListItemContext): array<string, mixed>
  */
 final class ListView extends BaseListView
 {
@@ -48,7 +48,7 @@ final class ListView extends BaseListView
 
     /** @psalm-var non-empty-string|null */
     private ?string $itemTag = 'li';
-    /** @psalm-var array|ItemAttributesClosure */
+    /** @psalm-var array<string, mixed>|ItemAttributesClosure */
     private array|Closure $itemAttributes = [];
 
     /** @psalm-var ItemAffixClosure|string */
@@ -129,7 +129,7 @@ final class ListView extends BaseListView
     /**
      * Returns a new instance with the HTML attributes for list item.
      *
-     * @param array|Closure $attributes Attribute values/callbacks indexed by attribute names or a callback
+     * @param array<string, mixed>|Closure $attributes Attribute values/callbacks indexed by attribute names or a callback
      * with the following signature:
      *
      * ```php
@@ -146,7 +146,7 @@ final class ListView extends BaseListView
      * ]
      * ```
      *
-     * @psalm-param ItemAttributesClosure|array $attributes
+     * @psalm-param array<string, mixed>|ItemAttributesClosure $attributes
      */
     public function itemAttributes(array|Closure $attributes): self
     {
@@ -336,7 +336,6 @@ final class ListView extends BaseListView
             return $content;
         }
 
-        /** @var array<string, mixed> $attributes */
         $attributes = $this->prepareItemAttributes($context);
 
         return Html::tag($this->itemTag)
@@ -346,6 +345,13 @@ final class ListView extends BaseListView
                 ->render();
     }
 
+    /**
+     * Prepares the HTML attributes for a list item.
+     *
+     * @param ListItemContext $context The context containing item data and rendering information.
+     *
+     * @return array<string, mixed>
+     */
     private function prepareItemAttributes(ListItemContext $context): array
     {
         $attributes = is_callable($this->itemAttributes)

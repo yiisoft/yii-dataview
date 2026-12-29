@@ -197,7 +197,6 @@ final class ActionColumnRenderer implements ColumnRendererInterface
             $class = $button->class;
         }
 
-        /** @var array<string, mixed> $attributes */
         if ($class === false) {
             Html::addCssClass($attributes, $this->buttonClass);
         } else {

@@ -90,8 +90,8 @@ final class DataColumn implements ColumnInterface
      * @param string|null $footer The footer cell content.
      * @param array<string, mixed> $columnAttributes HTML attributes for all column cells.
      * @param array<string, mixed> $headerAttributes HTML attributes for the header cell.
-     * @param array|callable $bodyAttributes HTML attributes for the body cells. Can be a callable that returns attributes.
-     * The callable signature is: `function(array|object $data, DataContext $context): array`.
+     * @param array<string, mixed>|callable $bodyAttributes HTML attributes for the body cells. Can be a callable that
+     * returns attributes. The callable signature is: `function(array|object $data, DataContext $context): array`.
      * @param bool $withSorting Whether this column is sortable.
      * @param callable|float|int|string|Stringable|ValuePresenterInterface|null $content Custom content for data cells.
      * Can be a callable with signature:
@@ -127,7 +127,7 @@ final class DataColumn implements ColumnInterface
      * @param string|null $filterClass Additional CSS class for the filter cell.
      * @param bool $rowHeader Whether the body cells of this column are row headers.
      *
-     * @psalm-param array|(callable(TData, DataContext): array) $bodyAttributes
+     * @psalm-param array<string, mixed>|(callable(TData, DataContext): array<string, mixed>) $bodyAttributes
      * @psalm-param string|Stringable|int|float|(callable(TData, DataContext): (string|Stringable|int|float))|ValuePresenterInterface|null $content
      * @psalm-param bool|array<array-key,string|array<array-key,string>>|FilterWidget $filter
      * @psalm-param RuleInterface[]|RuleInterface|null $filterValidation

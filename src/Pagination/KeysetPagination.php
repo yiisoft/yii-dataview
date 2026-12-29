@@ -491,7 +491,6 @@ final class KeysetPagination extends Widget implements PaginationWidgetInterface
             }
             $linkAttributes = array_merge($defaults, $linkAttributes);
         }
-        /** @var array<string, mixed> $linkAttributes */
         $element = $isDisabled
             ? Html::span($label, $linkAttributes)
             : Html::a($label, $url, $linkAttributes);

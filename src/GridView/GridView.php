@@ -117,7 +117,7 @@ final class GridView extends BaseListView
 
     /**
      * @var array|Closure HTML attributes for body rows.
-     * @psalm-var array|(Closure(TData, BodyRowContext): array)|(array<array-key, Closure(TData, BodyRowContext): mixed>)
+     * @psalm-var array<string, mixed>|(Closure(TData, BodyRowContext): array<string, mixed>)|(array<string, Closure(TData, BodyRowContext): mixed>)
      */
     private Closure|array $bodyRowAttributes = [];
 
@@ -589,8 +589,8 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for body rows of the grid.
      *
-     * @param array|Closure $attributes Attribute values indexed by attribute names or a callable that returns them. The
-     * signature of the callable should be:
+     * @param array<string, mixed>|Closure $attributes Attribute values indexed by attribute names or a callable that
+     * returns them. The signature of the callable should be:
      *
      * ```php
      * function (array|object $data, BodyRowContext $context): array
@@ -603,7 +603,7 @@ final class GridView extends BaseListView
      * function (array|object $data, BodyRowContext $context): mixed
      * ```
      *
-     * @psalm-param array|(Closure(TData, BodyRowContext): array)|(array<array-key, Closure(TData, BodyRowContext): mixed>) $attributes
+     * @psalm-param array<string, mixed>|(Closure(TData, BodyRowContext): array<string, mixed>)|(array<string, Closure(TData, BodyRowContext): mixed>) $attributes
      *
      * @return self New instance with the body row attributes.
      */
@@ -1135,7 +1135,6 @@ final class GridView extends BaseListView
                         ->doubleEncode($cell->shouldDoubleEncode());
                 }
             }
-            /** @var array<string, mixed> $bodyRowAttributes */
             $bodyRowAttributes = $this->prepareBodyRowAttributes(
                 $this->bodyRowAttributes,
                 new BodyRowContext($value, $key, $index),
@@ -1249,12 +1248,12 @@ final class GridView extends BaseListView
     /**
      * Prepares the body row attributes.
      *
-     * @param array|Closure $attributes The attributes to prepare.
+     * @param array<string, mixed>|Closure $attributes The attributes to prepare.
      * @param BodyRowContext $context The body row context.
      *
-     * @return array The prepared attributes.
+     * @return array<string, mixed> The prepared attributes.
      *
-     * @psalm-param array|(Closure(TData, BodyRowContext): array)|(array<array-key, Closure(TData, BodyRowContext): mixed>) $attributes
+     * @psalm-param array<string, mixed>|(Closure(TData, BodyRowContext): array<string, mixed>)|(array<string, Closure(TData, BodyRowContext): mixed>) $attributes
      */
     private function prepareBodyRowAttributes(array|Closure $attributes, BodyRowContext $context): array
     {
