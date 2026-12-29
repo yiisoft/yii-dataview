@@ -29,9 +29,9 @@ use Yiisoft\Yii\DataView\ValuePresenter\ValuePresenterInterface;
  * ?>
  * ```
  *
- * @psalm-type FieldAttributesClosure = Closure(FieldContext): array
- * @psalm-type LabelAttributesClosure = Closure(LabelContext): array
- * @psalm-type ValueAttributesClosure = Closure(ValueContext): array
+ * @psalm-type FieldAttributesClosure = Closure(FieldContext): array<string, mixed>
+ * @psalm-type LabelAttributesClosure = Closure(LabelContext): array<string, mixed>
+ * @psalm-type ValueAttributesClosure = Closure(ValueContext): array<string, mixed>
  * @psalm-type GetValueClosure = Closure(GetValueContext): mixed
  */
 final class DetailView extends Widget
@@ -43,17 +43,19 @@ final class DetailView extends Widget
 
     /** @psalm-var non-empty-string|null */
     private ?string $containerTag = null;
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
     private string $prepend = '';
     private string $append = '';
 
     /** @psalm-var non-empty-string|null */
     private ?string $listTag = 'dl';
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     /** @psalm-var non-empty-string|null */
     private ?string $fieldTag = null;
-    /** @psalm-var array|FieldAttributesClosure */
+    /** @psalm-var array<string, mixed>|FieldAttributesClosure */
     private array|Closure $fieldAttributes = [];
     private string $fieldPrepend = '';
     private string $fieldAppend = '';
@@ -61,14 +63,14 @@ final class DetailView extends Widget
 
     /** @psalm-var non-empty-string|null */
     private ?string $labelTag = 'dt';
-    /** @psalm-var array|LabelAttributesClosure */
+    /** @psalm-var array<string, mixed>|LabelAttributesClosure */
     private array|Closure $labelAttributes = [];
     private string $labelPrepend = '';
     private string $labelAppend = '';
 
     /** @psalm-var non-empty-string|null */
     private ?string $valueTag = 'dd';
-    /** @psalm-var array|ValueAttributesClosure */
+    /** @psalm-var array<string, mixed>|ValueAttributesClosure */
     private array|Closure $valueAttributes = [];
     private string $valuePrepend = '';
     private string $valueAppend = '';
@@ -133,7 +135,7 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for container.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     public function containerAttributes(array $attributes): self
     {
@@ -185,7 +187,7 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for the list set.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      */
     public function listAttributes(array $attributes): self
     {
@@ -213,9 +215,9 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for the field container tag set.
      *
-     * @param array|Closure $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed>|Closure $attributes Attribute values indexed by attribute names.
      *
-     * @psalm-param array|FieldAttributesClosure $attributes
+     * @psalm-param array<string, mixed>|FieldAttributesClosure $attributes
      */
     public function fieldAttributes(array|Closure $attributes): self
     {
@@ -276,9 +278,9 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for the field label.
      *
-     * @param array|Closure $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed>|Closure $attributes Attribute values indexed by attribute names.
      *
-     * @psalm-param array|LabelAttributesClosure $attributes
+     * @psalm-param array<string, mixed>|LabelAttributesClosure $attributes
      */
     public function labelAttributes(array|Closure $attributes): self
     {
@@ -329,9 +331,9 @@ final class DetailView extends Widget
     /**
      * Returns a new instance with the HTML attributes for the value tag.
      *
-     * @param array|Closure $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed>|Closure $attributes Attribute values indexed by attribute names.
      *
-     * @psalm-param array|ValueAttributesClosure $attributes
+     * @psalm-param array<string, mixed>|ValueAttributesClosure $attributes
      */
     public function valueAttributes(array|Closure $attributes): self
     {

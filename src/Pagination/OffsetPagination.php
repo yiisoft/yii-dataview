@@ -37,24 +37,30 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
      * @psalm-var non-empty-string|null
      */
     private ?string $containerTag = 'nav';
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
 
     /**
      * @psalm-var non-empty-string|null
      */
     private ?string $listTag = null;
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     /**
      * @psalm-var non-empty-string|null
      */
     private ?string $itemTag = null;
+    /** @var array<string, mixed> */
     private array $itemAttributes = [];
     private ?string $currentItemClass = null;
     private ?string $disabledItemClass = null;
 
+    /** @var array<string, mixed> */
     private array $linkAttributes = [];
+    /** @var array<string, mixed> */
     private array $currentLinkAttributes = [];
+    /** @var array<string, mixed> */
     private array $disabledLinkAttributes = [];
 
     private string|Stringable|null $labelPrevious = '⟨';
@@ -142,6 +148,13 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * Sets the container element attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the container element.
+     *
+     * @return self New instance with the specified container attributes.
+     */
     public function containerAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -160,6 +173,13 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * Sets the list element attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the list element.
+     *
+     * @return self New instance with the specified list attributes.
+     */
     public function listAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -178,6 +198,13 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * Sets the item element attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the item elements.
+     *
+     * @return self New instance with the specified item attributes.
+     */
     public function itemAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -199,6 +226,13 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * Sets the link attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes for the page links.
+     *
+     * @return self New instance with the specified link attributes.
+     */
     public function linkAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -206,6 +240,13 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
         return $new;
     }
 
+    /**
+     * Adds HTML attributes to the existing link attributes.
+     *
+     * @param array<string, mixed> $attributes HTML attributes to merge with the existing link attributes.
+     *
+     * @return self New instance with the added link attributes.
+     */
     public function addLinkAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -253,7 +294,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets HTML attributes for the current page link, layered on top of {@see linkAttributes()}.
      *
-     * @param array $attributes HTML attributes for the current page link.
+     * @param array<string, mixed> $attributes HTML attributes for the current page link.
      */
     public function currentLinkAttributes(array $attributes): self
     {
@@ -273,7 +314,7 @@ final class OffsetPagination extends Widget implements PaginationWidgetInterface
     /**
      * Sets HTML attributes for a disabled control, layered on top of {@see linkAttributes()}.
      *
-     * @param array $attributes HTML attributes for the `span` element of a disabled control.
+     * @param array<string, mixed> $attributes HTML attributes for the `span` element of a disabled control.
      */
     public function disabledLinkAttributes(array $attributes): self
     {

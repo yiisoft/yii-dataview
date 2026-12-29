@@ -17,7 +17,7 @@ final class PaginatorNotSupportedExceptionTest extends TestCase
         $exception = new PaginatorNotSupportedException($paginator);
 
         $this->assertSame(
-            'Paginator "Yiisoft\Data\Paginator\OffsetPaginator" is not supported.',
+            'Paginator "' . OffsetPaginator::class . '" is not supported.',
             $exception->getMessage(),
         );
     }

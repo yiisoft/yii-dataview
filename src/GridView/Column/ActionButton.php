@@ -57,7 +57,7 @@ final class ActionButton
      * If closure is used, its signature is: `function(array|object $data, DataContext $context): string|Stringable`.
      * @param Closure|string|null $url Button URL. If closure is used, its signature is:
      * `function(array|object $data, DataContext $context): string`.
-     * @param array|Closure|null $attributes HTML attributes. If closure is used, its signature is:
+     * @param array<string, mixed>|Closure|null $attributes HTML attributes. If closure is used, its signature is:
      * `function(array|object $data, DataContext $context): array`.
      * @param array|Closure|false|string|null $class CSS class(es). If closure is used, its signature is:
      * `function(array|object $data, DataContext $context): string|array<string|null>|null`.
@@ -66,7 +66,7 @@ final class ActionButton
      *
      * @template TData as array|object
      * @psalm-param (Closure(TData, DataContext): string)|string|null $url
-     * @psalm-param (Closure(TData, DataContext): array)|array|null $attributes
+     * @psalm-param (Closure(TData, DataContext): array<string, mixed>)|array<string, mixed>|null $attributes
      * @psalm-param (Closure(TData, DataContext): (array<string|null>|string|null))|array<string|null>|false|string|null $class
      * @psalm-param (Closure(TData, DataContext): (string|Stringable))|string|Stringable $content
      */
