@@ -28,6 +28,7 @@
 /.gitignore         export-ignore
 /phpunit.xml.dist   export-ignore
 /tests              export-ignore
+/demo               export-ignore
 /docs               export-ignore
 
 # Avoid merge conflicts in CHANGELOG

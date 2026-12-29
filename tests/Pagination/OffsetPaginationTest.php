@@ -53,7 +53,7 @@ final class OffsetPaginationTest extends TestCase
         $widget = new OffsetPagination();
 
         $this->expectException(PaginatorNotSupportedException::class);
-        $this->expectExceptionMessage('Paginator "Yiisoft\Data\Paginator\KeysetPaginator" is not supported.');
+        $this->expectExceptionMessage('Paginator "' . KeysetPaginator::class . '" is not supported.');
         $widget->paginator($paginator);
     }
 

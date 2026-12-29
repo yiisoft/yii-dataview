@@ -14,8 +14,8 @@ final class SerialColumn implements ColumnInterface
      *
      * @param string|null $header The header cell content. If null, no header will be rendered.
      * @param string|null $footer The footer cell content. If null, no footer will be rendered.
-     * @param array $columnAttributes HTML attributes for all column cells.
-     * @param array $bodyAttributes HTML attributes for the body cells.
+     * @param array<string, mixed> $columnAttributes HTML attributes for all column cells.
+     * @param array<string, mixed> $bodyAttributes HTML attributes for the body cells.
      * @param bool $visible Whether the column is visible.
      */
     public function __construct(

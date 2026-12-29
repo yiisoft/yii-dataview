@@ -59,7 +59,7 @@ final class ActionColumnUrlCreator
         $primaryKeyParameterType = $config->primaryKeyParameterType ?? $this->defaultPrimaryKeyParameterType;
 
         $primaryKeyValue = is_object($context->data)
-            ? $context->data->$primaryKey
+            ? $context->data->{$primaryKey}
             : $context->data[$primaryKey];
 
         /** @psalm-suppress PossiblyNullOperand Assume that the current route matches. */

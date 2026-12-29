@@ -15,6 +15,11 @@ final class HtmlHelper
 {
     /**
      * Merges HTML attributes on top of a base set, appending (rather than replacing) the `class` attribute.
+     *
+     * @param array<string, mixed> $attributes The base HTML attributes.
+     * @param array<string, mixed> $overlay HTML attributes to layer on top of the base set.
+     *
+     * @return array<string, mixed> The merged HTML attributes.
      */
     public static function mergeAttributes(array $attributes, array $overlay): array
     {

@@ -2,7 +2,7 @@
 
 ## 1.3.1 under development
 
-- no changes in this release.
+- Bug #372: Clarify PHP type annotations for HTML attributes and widget configuration (@rossaddison, @vjik)
 
 ## 1.3.0 September 15, 2026
 
