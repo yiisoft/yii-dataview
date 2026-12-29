@@ -26,7 +26,7 @@ final class SimpleActionColumnUrlCreator
         $primaryKey = $config['primaryKey'] ?? $this->primaryKey;
 
         $primaryKeyValue = is_object($context->data)
-            ? $context->data->$primaryKey
+            ? $context->data->{$primaryKey}
             : $context->data[$primaryKey];
 
         return '/' . $action . '/' . $primaryKeyValue;
