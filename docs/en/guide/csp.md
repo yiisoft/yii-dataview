@@ -28,7 +28,13 @@ through your asset pipeline of choice:
 
 Since this is an external script, make sure the URL it is served from is allowed by your `script-src` policy.
 
-When using [Yii Assets](https://github.com/yiisoft/assets), define an asset bundle in your application:
+It listens for `change` events on the document and reacts to the marker attributes rendered by the built-in
+widgets below. A custom widget implementing `UseInlineJsInterface` needs its own listener for its own marker
+attribute.
+
+### Yii Assets
+
+With [Yii Assets](https://github.com/yiisoft/assets), define an asset bundle in your application:
 
 ```php
 use Yiisoft\Assets\AssetBundle;
@@ -42,15 +48,11 @@ final class DataViewNoInlineJsAsset extends AssetBundle
 }
 ```
 
-and register it on the page:
+Register it on the page:
 
 ```php
 $assetManager->register(DataViewNoInlineJsAsset::class);
 ```
-
-It listens for `change` events on the document and reacts to the marker attributes rendered by the built-in
-widgets below. A custom widget implementing `UseInlineJsInterface` needs its own listener for its own marker
-attribute.
 
 ## `UseInlineJsInterface`
 
