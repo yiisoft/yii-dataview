@@ -86,7 +86,7 @@ final class GridView extends BaseListView
     private string $emptyCell = '&nbsp;';
 
     /**
-     * @var array HTML attributes for empty cells
+     * @var array<string, mixed> HTML attributes for empty cells
      */
     private array $emptyCellAttributes = [];
 
@@ -101,7 +101,7 @@ final class GridView extends BaseListView
     private bool $isFooterEnabled = false;
 
     /**
-     * @var array HTML attributes for footer row
+     * @var array<string, mixed> HTML attributes for footer row
      */
     private array $footerRowAttributes = [];
 
@@ -111,18 +111,18 @@ final class GridView extends BaseListView
     private bool $isHeaderEnabled = true;
 
     /**
-     * @var array HTML attributes for header row
+     * @var array<string, mixed> HTML attributes for header row
      */
     private array $headerRowAttributes = [];
 
     /**
      * @var array|Closure HTML attributes for body rows.
-     * @psalm-var array|(Closure(TData, BodyRowContext): array)|(array<array-key, Closure(TData, BodyRowContext): mixed>)
+     * @psalm-var array<string, mixed>|(Closure(TData, BodyRowContext): array<string, mixed>)|(array<string, Closure(TData, BodyRowContext): mixed>)
      */
     private Closure|array $bodyRowAttributes = [];
 
     /**
-     * @var array HTML attributes for the table tag.
+     * @var array<string, mixed> HTML attributes for the table tag.
      */
     private array $tableAttributes = [];
 
@@ -132,22 +132,22 @@ final class GridView extends BaseListView
     private string|Stringable|null $caption = null;
 
     /**
-     * @var array HTML attributes for the `caption` tag.
+     * @var array<string, mixed> HTML attributes for the `caption` tag.
      */
     private array $captionAttributes = [];
 
     /**
-     * @var array HTML attributes for the tbody tag.
+     * @var array<string, mixed> HTML attributes for the tbody tag.
      */
     private array $tbodyAttributes = [];
 
     /**
-     * @var array HTML attributes for the header cell (th) tag.
+     * @var array<string, mixed> HTML attributes for the header cell (th) tag.
      */
     private array $headerCellAttributes = [];
 
     /**
-     * @var array HTML attributes for the body cell (td) tag.
+     * @var array<string, mixed> HTML attributes for the body cell (td) tag.
      */
     private array $bodyCellAttributes = [];
 
@@ -202,7 +202,7 @@ final class GridView extends BaseListView
     private string|Stringable $sortableHeaderDescAppend = '';
 
     /**
-     * @var array HTML attributes for sortable links.
+     * @var array<string, mixed> HTML attributes for sortable links.
      */
     private array $sortableLinkAttributes = [];
 
@@ -217,12 +217,12 @@ final class GridView extends BaseListView
     private ?string $sortableLinkDescClass = null;
 
     /**
-     * @var array HTML attributes for filter cells.
+     * @var array<string, mixed> HTML attributes for filter cells.
      */
     private array $filterCellAttributes = [];
 
     /**
-     * @var array HTML attributes for the filter row.
+     * @var array<string, mixed> HTML attributes for the filter row.
      */
     private array $filterRowAttributes = [];
 
@@ -232,11 +232,15 @@ final class GridView extends BaseListView
     private ?string $filterCellInvalidClass = null;
 
     /**
-     * @var array HTML attributes for filter error containers.
+     * @var array<string, mixed> HTML attributes for filter error containers.
      */
     private array $filterErrorsContainerAttributes = [];
 
     private string $filterFormId;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $filterFormAttributes = [];
 
     /**
@@ -249,6 +253,9 @@ final class GridView extends BaseListView
      */
     private ?array $columnRenderersCache = null;
 
+    /**
+     * @var array<string, mixed>
+     */
     private array $noResultsCellAttributes = [];
 
     /**
@@ -285,7 +292,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the filter cell (`td`) tag.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the filter cell attributes.
      */
@@ -299,7 +306,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the filter row.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the filter row attributes.
      */
@@ -328,7 +335,7 @@ final class GridView extends BaseListView
      * Return new instance with the HTML attributes for the filter errors container.
      * This container will be rendered below the filter cell when validation fails.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the filter errors container attributes.
      */
@@ -346,6 +353,13 @@ final class GridView extends BaseListView
         return $new;
     }
 
+    /**
+     * Return new instance with the HTML attributes for the filter form.
+     *
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
+     *
+     * @return self New instance with the filter form attributes.
+     */
     public function filterFormAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -469,7 +483,7 @@ final class GridView extends BaseListView
      * Return new instance with the HTML to display when the content is empty.
      *
      * @param string $content HTML content. Defaults to `&nbsp;`.
-     * @param array|null $attributes The HTML attributes for the empty cell. Attribute values indexed by attribute names.
+     * @param array<string, mixed>|null $attributes The HTML attributes for the empty cell. Attribute values indexed by attribute names.
      *
      * @return self New instance with the empty cell content.
      */
@@ -486,7 +500,7 @@ final class GridView extends BaseListView
     /**
      * Returns a new instance with the HTML attributes for the empty cell.
      *
-     * @param array $attributes The HTML attributes for the empty cell. Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes The HTML attributes for the empty cell. Attribute values indexed by attribute names.
      *
      * @return self New instance with the empty cell attributes.
      */
@@ -533,7 +547,7 @@ final class GridView extends BaseListView
     /**
      * Returns a new instance with the HTML attributes for footer row.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the footer row attributes.
      */
@@ -561,7 +575,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the header row.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the header row attributes.
      */
@@ -575,8 +589,8 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for body rows of the grid.
      *
-     * @param array|Closure $attributes Attribute values indexed by attribute names or a callable that returns them. The
-     * signature of the callable should be:
+     * @param array<string, mixed>|Closure $attributes Attribute values indexed by attribute names or a callable that
+     * returns them. The signature of the callable should be:
      *
      * ```php
      * function (array|object $data, BodyRowContext $context): array
@@ -589,7 +603,7 @@ final class GridView extends BaseListView
      * function (array|object $data, BodyRowContext $context): mixed
      * ```
      *
-     * @psalm-param array|(Closure(TData, BodyRowContext): array)|(array<array-key, Closure(TData, BodyRowContext): mixed>) $attributes
+     * @psalm-param array<string, mixed>|(Closure(TData, BodyRowContext): array<string, mixed>)|(array<string, Closure(TData, BodyRowContext): mixed>) $attributes
      *
      * @return self New instance with the body row attributes.
      */
@@ -603,7 +617,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the `table` tag.
      *
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      *
      * @return self New instance with the table attributes.
      */
@@ -618,7 +632,7 @@ final class GridView extends BaseListView
      * Return new instance with the content for the `caption` tag.
      *
      * @param string|Stringable|null $content Caption content. Set to `null` to remove caption.
-     * @param array|null $attributes HTML attributes for the `caption` tag in terms of name-value pairs. Set to `null`
+     * @param array<string, mixed>|null $attributes HTML attributes for the `caption` tag in terms of name-value pairs. Set to `null`
      * to keep the current attributes.
      *
      * @return self New instance with the caption content.
@@ -636,7 +650,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the `caption` tag.
      *
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      *
      * @return self New instance with the caption attributes.
      */
@@ -678,7 +692,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the `tbody` tag.
      *
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      *
      * @return self New instance with the tbody attributes.
      */
@@ -723,7 +737,7 @@ final class GridView extends BaseListView
      * When accessibility attributes are enabled via {@see accessibility()}, header cells are rendered with
      * `scope="col"`. Pass `['scope' => null]` to remove it, or another value to override it.
      *
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      *
      * @return self New instance with the header cell attributes.
      */
@@ -737,7 +751,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for the `td` tag.
      *
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      *
      * @return self New instance with the body cell attributes.
      */
@@ -751,7 +765,7 @@ final class GridView extends BaseListView
     /**
      * Return new instance with the HTML attributes for a link in sortable columns' headers.
      *
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      *
      * @return self New instance with the sortable link attributes.
      */
@@ -916,6 +930,13 @@ final class GridView extends BaseListView
         return $new;
     }
 
+    /**
+     * Return new instance with the HTML attributes for the no-results table cell.
+     *
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
+     *
+     * @return self New instance with the no-results cell attributes.
+     */
     public function noResultsCellAttributes(array $attributes): self
     {
         $new = clone $this;
@@ -1227,12 +1248,12 @@ final class GridView extends BaseListView
     /**
      * Prepares the body row attributes.
      *
-     * @param array|Closure $attributes The attributes to prepare.
+     * @param array<string, mixed>|Closure $attributes The attributes to prepare.
      * @param BodyRowContext $context The body row context.
      *
-     * @return array The prepared attributes.
+     * @return array<string, mixed> The prepared attributes.
      *
-     * @psalm-param array|(Closure(TData, BodyRowContext): array)|(array<array-key, Closure(TData, BodyRowContext): mixed>) $attributes
+     * @psalm-param array<string, mixed>|(Closure(TData, BodyRowContext): array<string, mixed>)|(array<string, Closure(TData, BodyRowContext): mixed>) $attributes
      */
     private function prepareBodyRowAttributes(array|Closure $attributes, BodyRowContext $context): array
     {
@@ -1254,10 +1275,10 @@ final class GridView extends BaseListView
     /**
      * Prepares the body attributes.
      *
-     * @param array $attributes The attributes to prepare.
+     * @param array<string, mixed> $attributes The attributes to prepare.
      * @param DataContext $context The data context.
      *
-     * @return array The prepared attributes.
+     * @return array<string, mixed> The prepared attributes.
      */
     private function prepareBodyCellAttributes(array $attributes, DataContext $context): array
     {
@@ -1273,10 +1294,10 @@ final class GridView extends BaseListView
     /**
      * Prepares the attributes for an empty body cell.
      *
-     * @param array $attributes The column's body cell attributes.
+     * @param array<string, mixed> $attributes The column's body cell attributes.
      * @param DataContext $context The data context.
      *
-     * @return array The prepared attributes.
+     * @return array<string, mixed> The prepared attributes.
      */
     private function prepareEmptyBodyCellAttributes(array $attributes, DataContext $context): array
     {
@@ -1301,10 +1322,10 @@ final class GridView extends BaseListView
      * Adds the generated `scope` attribute to a header or row header cell when accessibility attributes are
      * enabled via {@see accessibility()}.
      *
-     * @param array $attributes The prepared cell attributes.
+     * @param array<string, mixed> $attributes The prepared cell attributes.
      * @param string $scope The `scope` value to generate.
      *
-     * @return array The cell attributes with the generated `scope`.
+     * @return array<string, mixed> The cell attributes with the generated `scope`.
      */
     private function addScopeAttribute(array $attributes, string $scope): array
     {

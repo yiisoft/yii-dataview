@@ -3,6 +3,7 @@
 ## 1.3.1 under development
 
 - New #373: Add `SliderPagination` and `SliderPageSize` widgets that use a range input, with delegated JavaScript for strict CSP (@rossaddison)
+- Bug #372: Clarify PHP type annotations for HTML attributes and widget configuration (@rossaddison, @vjik)
 
 ## 1.3.0 September 15, 2026
 

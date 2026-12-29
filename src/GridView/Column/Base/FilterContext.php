@@ -23,7 +23,7 @@ final class FilterContext
      * Use this to check for errors and display appropriate messages.
      * @param string|null $cellInvalidClass CSS class to be applied to cells with invalid filter values.
      * Set to null to disable invalid state styling.
-     * @param array $errorsContainerAttributes HTML attributes for the container that displays validation
+     * @param array<string, mixed> $errorsContainerAttributes HTML attributes for the container that displays validation
      * errors. Use these to style and position error messages.
      * @param UrlParameterProviderInterface $urlParameterProvider Provider for accessing URL parameters.
      * Used to retrieve filter values from the current request.
