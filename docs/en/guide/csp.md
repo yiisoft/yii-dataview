@@ -32,6 +32,28 @@ It listens for `change` events on the document and reacts to the marker attribut
 widgets below. A custom widget implementing `UseInlineJsInterface` needs its own listener for its own marker
 attribute.
 
+### Yii Assets
+
+With [Yii Assets](https://github.com/yiisoft/assets), define an asset bundle in your application:
+
+```php
+use Yiisoft\Assets\AssetBundle;
+
+final class DataViewNoInlineJsAsset extends AssetBundle
+{
+    public ?string $basePath = '@assets';
+    public ?string $baseUrl = '@assetsUrl';
+    public ?string $sourcePath = '@vendor/yiisoft/yii-dataview/assets';
+    public array $js = ['no-inline-js.js'];
+}
+```
+
+Register it on the page:
+
+```php
+$assetManager->register(DataViewNoInlineJsAsset::class);
+```
+
 ## `UseInlineJsInterface`
 
 `\Yiisoft\Yii\DataView\UseInlineJsInterface` is the contract for a widget that can toggle inline JavaScript on
